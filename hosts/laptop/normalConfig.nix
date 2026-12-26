@@ -1,6 +1,7 @@
 { config, pkgs, lib, ... }:
 {
-  services.xserver.enable = true;
+environment.systemPackages = [ pkgs.pulseaudio ];
+services.xserver.enable = true;
   services.xserver.xkb = { layout = "us,es"; options = "grp:caps_toggle"; };
   programs.niri.enable = true;
   xdg.portal = {

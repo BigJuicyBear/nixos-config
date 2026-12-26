@@ -51,17 +51,33 @@
     };
   };
 
+  nixpkgs.config.allowUnfree = true;
+
   home.packages = with pkgs; [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.twilight
     obsidian
     rmpc
     tree
     prismlauncher
+    audacity
+    loupe
+    zip
+    unzip
+    kdePackages.kolourpaint
+    obs-studio
+    google-chrome
+    discord
+    codex
+    pkgs.mixxx
+    protonvpn-gui
+    wireguard-tools
     (inputs.nixpkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.openshot-qt.overrideAttrs (old: {
      postPatch = (old.postPatch or "") + ''
       substituteInPlace src/windows/export.py \
           --replace-fail 'if icon:' 'if icon is not None:'
       '';
+      
     }))
+    vscode
   ];
 }

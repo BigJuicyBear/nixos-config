@@ -21,5 +21,10 @@ cursor-style = bar
 cursor-style-blink = true
 
 # ── Shell ─────────────────────────────────────
-shell-integration-features = cursor,sudo,title
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 shell-integration = zsh
+
+# ── Clipboard ─────────────────────────────────
+clipboard-paste-protection = false
+clipboard-read = allow
+clipboard-write = allow

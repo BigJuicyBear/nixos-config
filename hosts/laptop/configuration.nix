@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./atk-udev.nix
     ./normalConfig.nix
   ];
 
@@ -51,6 +52,19 @@
  };
 
   programs.firefox.enable = true;
+
+hardware.bluetooth = {
+  enable = true;
+  powerOnBoot = true;
+  settings = {
+    General = {
+      Experimental = true; # muestra el nivel de batería de los dispositivos
+    };
+  };
+};
+
+# Opcional: interfaz gráfica
+services.blueman.enable = true;
 
   # NO cambies esto después de la instalación inicial
   system.stateVersion = "26.05";

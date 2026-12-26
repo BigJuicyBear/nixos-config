@@ -29,6 +29,17 @@ output "HKC OVERSEAS LIMITED 34E6UC 0000000000001" {
     position x=0 y=0
 }
 
+output "eDP-1" {
+    mode "1920x1200@60.003"
+    scale 1.25
+    position x=0 y=0
+}
+output "HDMI-A-1" {
+    mode "2520x1680@60.001"
+    scale 1.5
+    position x=1536 y=0
+}
+
 // ── Gestures ─────────────────────────────────────────────────────────────────
 gestures {
     hot-corners {
@@ -62,6 +73,7 @@ layout {
 // ── Animations ─────────────────────────────────────────────────────────────
 animations {
     slowdown 1.0
+   // off
 }
 
 // ── Autostart ──────────────────────────────────────────────────────────────
